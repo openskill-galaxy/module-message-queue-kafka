@@ -1,6 +1,7 @@
 {
-  "short_name": "OpenSkill Module",
-  "name": "OpenSkill Galaxy — 学习自测模块",
+  "short_name": "消息队列、Kafka与异",
+  "name": "OpenSkill Galaxy — 消息队列、Kafka与异步系统",
+  "description": "面向后端微服务数据工程和高并发系统学习者的消息队列异步解耦削峰填谷KafaRabbitMQTopicPartition消费组可靠投递幂等消费与项目实战训练。",
   "icons": [
     {
       "src": "favicon.svg",
@@ -8,9 +9,10 @@
       "sizes": "any"
     }
   ],
-  "start_url": ".",
-  "background_color": "#fbfbfd",
-  "theme_color": "#4f46e5",
+  "start_url": "/module-message-queue-kafka/",
+  "scope": "/module-message-queue-kafka/",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3039c9",
   "display": "standalone",
   "orientation": "portrait"
 }

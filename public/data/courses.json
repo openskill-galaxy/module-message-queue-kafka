@@ -1,71 +1,70 @@
 [
   {
     "id": "mod-message-queue-kafka-c-1",
-    "title": "消息队列、Kafka与异步系统 架构原理与初始化",
+    "title": "异步解耦与削峰 / 分区选择与消息顺序",
     "slug": "course-1",
-    "summary": "深度探索 消息队列、Kafka与异步系统 的设计理念、运行架构以及初始化配置引导。",
+    "summary": "例题研习覆盖消息队列、削峰填谷、架构设计、异步系统、Kafka、分区、消息顺序、分区路由。",
     "order": 1,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-message-queue-kafka-l-1",
       "mod-message-queue-kafka-l-2"
     ],
     "tags": [
       "消息队列",
-      "Kafka",
-      "RabbitMQ",
-      "异步系统",
       "削峰填谷",
-      "消费组",
-      "幂等",
-      "分布式架构"
+      "架构设计",
+      "异步系统",
+      "Kafka",
+      "分区",
+      "消息顺序",
+      "分区路由"
     ]
   },
   {
     "id": "mod-message-queue-kafka-c-2",
-    "title": "消息队列、Kafka与异步系统 核心机制与开发实战",
+    "title": "消费组与再均衡 / 位移提交与重复消费",
     "slug": "course-2",
-    "summary": "掌握 消息队列、Kafka与异步系统 的核心组件、API 接口调用以及本地开发调试。",
+    "summary": "例题研习覆盖消费组、分区分配、Rebalance、位移提交、消费语义、幂等、重复消费。",
     "order": 2,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-message-queue-kafka-l-3",
       "mod-message-queue-kafka-l-4"
     ],
     "tags": [
-      "消息队列",
-      "Kafka",
-      "RabbitMQ",
-      "异步系统",
-      "削峰填谷",
       "消费组",
+      "分区分配",
+      "Rebalance",
+      "位移提交",
+      "消费语义",
       "幂等",
-      "分布式架构"
+      "重复消费"
     ]
   },
   {
     "id": "mod-message-queue-kafka-c-3",
-    "title": "消息队列、Kafka与异步系统 高级优化与生产部署",
+    "title": "副本同步与可靠投递 / 处理积压与失败消息",
     "slug": "course-3",
-    "summary": "学习如何进行系统性能监控调优、高可用集群部署与数据存储。",
+    "summary": "例题研习覆盖Kafka、可靠性、ISR、生产者、Consumer Lag、监控、死信队列、异常处理。",
     "order": 3,
     "difficulty": "easy",
-    "estimatedHours": 60,
+    "estimatedHours": 0.4,
     "lessons": [
       "mod-message-queue-kafka-l-5",
       "mod-message-queue-kafka-l-6"
     ],
     "tags": [
-      "消息队列",
       "Kafka",
-      "RabbitMQ",
-      "异步系统",
-      "削峰填谷",
-      "消费组",
-      "幂等",
-      "分布式架构"
+      "可靠性",
+      "ISR",
+      "生产者",
+      "Consumer Lag",
+      "监控",
+      "死信队列",
+      "异常处理"
     ]
   }
 ]

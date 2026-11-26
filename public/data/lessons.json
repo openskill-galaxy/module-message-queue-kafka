@@ -3,66 +3,100 @@
     "id": "mod-message-queue-kafka-l-1",
     "courseId": "mod-message-queue-kafka-c-1",
     "order": 1,
-    "title": "消息队列、Kafka与异步系统 环境依赖搭建与运行机制",
+    "title": "异步解耦与削峰",
     "slug": "lesson-1-1",
-    "summary": "了解平台运行依赖、环境参数配置以及本地运行引导流程。",
-    "contentMarkdown": "# 消息队列、Kafka与异步系统 环境依赖搭建与运行机制\n          \n## 1. 概述与背景\n在进行 `消息队列、Kafka与异步系统` 的开发实践中，`消息队列、Kafka与异步系统 环境依赖搭建与运行机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 消息队列、Kafka与异步系统 生产实践示例\nconsole.log(\"Initializing 消息队列、Kafka与异步系统 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括消息队列、削峰填谷、架构设计、异步系统。",
+    "contentMarkdown": "## 例题1 · 削峰填谷\n\n电商大促场景下，下单请求瞬时峰值远超数据库处理能力。引入消息队列后，将下单请求先写入队列、下游按自身速率消费，这种用法体现了消息队列的哪种核心价值？\n\n- A. 削峰填谷\n- B. 服务发现\n- C. 负载均衡路由\n- D. 数据加密传输\n\n**参考答案**　A\n\n把突发流量先缓冲在队列中，下游以稳定速率消费，避免瞬时压力击垮数据库，这就是典型的削峰填谷。消息队列的三大经典价值是解耦、异步、削峰；服务发现属于注册中心职责，负载均衡与加密不是队列的核心目标。\n\n## 例题2 · 异步系统\n\n关于消息队列带来的架构收益，下列说法正确的有？（多选）\n\n- A. 上下游通过消息解耦，新增订阅方通常无需改动生产方代码\n- B. 耗时操作（如发短信、生成报表）异步化后可显著降低主链路响应时间\n- C. 引入消息队列后系统整体一致性自动变为强一致\n- D. 队列可以缓冲突发流量，保护下游存储与服务\n\n**参考答案**　A、B、D\n\n解耦、异步、削峰是消息队列三大核心收益：生产方只管发消息，订阅方按需接入；耗时操作移出主链路；队列吸收峰值流量。但引入队列后上下游状态存在时间差，一致性从强一致退化为最终一致，C 恰好说反了，这也是使用消息队列必须付出的代价之一。",
+    "knowledgePoints": [
+      "mq-kp-0001"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-message-queue-kafka-q-2",
+      "mod-message-queue-kafka-q-16"
+    ]
   },
   {
     "id": "mod-message-queue-kafka-l-2",
     "courseId": "mod-message-queue-kafka-c-1",
     "order": 2,
-    "title": "消息队列、Kafka与异步系统 配置文件覆盖与属性解析",
+    "title": "分区选择与消息顺序",
     "slug": "lesson-1-2",
-    "summary": "学习多环境配置管理，利用环境变量覆盖规则进行定制开发。",
-    "contentMarkdown": "# 消息队列、Kafka与异步系统 配置文件覆盖与属性解析\n          \n## 1. 概述与背景\n在进行 `消息队列、Kafka与异步系统` 的开发实践中，`消息队列、Kafka与异步系统 配置文件覆盖与属性解析` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 消息队列、Kafka与异步系统 生产实践示例\nconsole.log(\"Initializing 消息队列、Kafka与异步系统 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Kafka、分区、消息顺序、分区路由。",
+    "contentMarkdown": "## 例题1 · 分区\n\n在 Kafka 中，一个 Topic 的并行消费能力主要由什么决定？\n\n- A. Topic 的分区（Partition）数量\n- B. Broker 节点的 CPU 核数\n- C. 消息体的平均大小\n- D. ZooKeeper 集群的节点数量\n\n**参考答案**　A\n\n同一个消费组内，一个分区同一时刻只能被一个消费者实例消费，因此分区数决定了消费组内的最大并行度。消费者实例数超过分区数时，多余的实例会空闲。CPU 核数、消息大小影响吞吐但不决定并行上限，新版 Kafka 已用 KRaft 替代 ZooKeeper，它更与元数据管理相关。\n\n## 例题2 · 分区路由\n\n为保证「同一个订单的状态变更消息严格有序」，最合理的 Kafka 生产端做法是？\n\n- A. 以订单 ID 作为消息 Key，让同一订单的消息路由到同一分区\n- B. 把 Topic 的分区数设置得尽量多\n- C. 生产者开启多线程并发发送提高速度\n- D. 消费者端按时间戳对消息重新排序\n\n**参考答案**　A\n\nKafka 只保证单分区内消息有序。用订单 ID 做 Key，默认分区器会对 Key 取哈希，同一订单的消息稳定落在同一分区，从而保证该订单维度的顺序。增加分区数反而分散消息；多线程发送可能打乱顺序；消费端按时间戳重排序复杂且不可靠。",
+    "knowledgePoints": [
+      "mq-kp-0002"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-message-queue-kafka-q-1",
+      "mod-message-queue-kafka-q-7"
+    ]
   },
   {
     "id": "mod-message-queue-kafka-l-3",
     "courseId": "mod-message-queue-kafka-c-2",
     "order": 1,
-    "title": "消息队列、Kafka与异步系统 API 接口规范与数据通信",
+    "title": "消费组与再均衡",
     "slug": "lesson-2-1",
-    "summary": "掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
-    "contentMarkdown": "# 消息队列、Kafka与异步系统 API 接口规范与数据通信\n          \n## 1. 概述与背景\n在进行 `消息队列、Kafka与异步系统` 的开发实践中，`消息队列、Kafka与异步系统 API 接口规范与数据通信` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 消息队列、Kafka与异步系统 生产实践示例\nconsole.log(\"Initializing 消息队列、Kafka与异步系统 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
+    "summary": "研习主题包括消费组、分区分配、Rebalance。",
+    "contentMarkdown": "## 例题1 · 分区分配\n\n同一消费组（Consumer Group）内有 4 个消费者实例，订阅的 Topic 只有 3 个分区，会出现什么情况？\n\n- A. 有 1 个消费者实例分不到分区，处于空闲状态\n- B. 4 个消费者轮流消费所有分区的消息\n- C. 其中一个分区会被两个消费者同时消费\n- D. Kafka 会自动把 Topic 扩容为 4 个分区\n\n**参考答案**　A\n\n组内分配以分区为最小单位，一个分区在同一消费组内只会分配给一个消费者。3 个分区最多让 3 个实例工作，第 4 个实例空闲，可作为热备。Kafka 不会因消费者数量自动增加分区，同组内也不允许两个消费者同时消费同一分区。\n\n## 例题2 · 消费组\n\nKafka 消费者组发生 Rebalance（再均衡）时，下列哪个描述是正确的？\n\n- A. Eager 协议下 Rebalance 期间组内消费者会暂停消费，频繁 Rebalance 会显著影响可用性\n- B. Rebalance 只在集群扩容 Broker 时才会发生\n- C. Rebalance 过程中消息会被自动删除\n- D. Rebalance 由生产者发起并主导分配\n\n**参考答案**　A\n\n消费者加入/退出、心跳超时、订阅分区数变化等都会触发 Rebalance。传统 Eager 协议下所有消费者先撤销全部分区再重新分配，期间停止消费（stop-the-world），因此要通过合理设置 session.timeout.ms、max.poll.interval.ms 及采用 Cooperative 协议来减少影响。Rebalance 由组协调器与组内 Leader 消费者协作完成，与 Broker 扩容无必然关系，也不会删除消息。",
     "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-message-queue-kafka-q-5",
+      "mod-message-queue-kafka-q-10"
+    ]
   },
   {
     "id": "mod-message-queue-kafka-l-4",
     "courseId": "mod-message-queue-kafka-c-2",
     "order": 2,
-    "title": "消息队列、Kafka与异步系统 核心控制器与数据校验机制",
+    "title": "位移提交与重复消费",
     "slug": "lesson-2-2",
-    "summary": "掌握核心控制器的异常处理、拦截器配置与入参格式合法性检查。",
-    "contentMarkdown": "# 消息队列、Kafka与异步系统 核心控制器与数据校验机制\n          \n## 1. 概述与背景\n在进行 `消息队列、Kafka与异步系统` 的开发实践中，`消息队列、Kafka与异步系统 核心控制器与数据校验机制` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 消息队列、Kafka与异步系统 生产实践示例\nconsole.log(\"Initializing 消息队列、Kafka与异步系统 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
+    "summary": "研习主题包括位移提交、消费语义、幂等、重复消费。",
+    "contentMarkdown": "## 例题1 · 消费语义\n\n消费者拉取消息后先处理业务、再提交位移（offset），若处理成功后、提交前进程崩溃，重启后会发生什么？\n\n- A. 该批消息会被重新消费，产生重复，语义为至少一次（at-least-once）\n- B. 该批消息永久丢失，语义为至多一次（at-most-once）\n- C. Kafka 自动感知业务已处理完成并跳过这批消息\n- D. 分区会被锁定，无法继续消费\n\n**参考答案**　A\n\n先处理后提交时，崩溃点若在处理之后、提交之前，位移仍停留在旧值，重启后会从旧位移重新拉取，导致重复消费，即 at-least-once。反过来先提交后处理才可能丢消息（at-most-once）。Kafka 无法感知业务侧处理结果，也不会锁定分区。\n\n## 例题2 · 重复消费\n\n支付服务消费「支付成功」消息时可能收到重复消息。为保证扣减库存不被重复执行，最推荐的消费端设计是？\n\n- A. 以业务唯一键（如订单号）做幂等判断，已处理过的消息直接跳过\n- B. 相信消息队列不会投递重复消息，无需处理\n- C. 每次消费前先睡眠 5 秒降低重复概率\n- D. 把消费者数量减为 1 个来避免重复\n\n**参考答案**　A\n\n在 at-least-once 语义下重复投递不可避免，消费端必须自行保证幂等：用订单号等唯一键在数据库唯一索引、去重表或 Redis 中判重，重复消息直接忽略。睡眠不改变语义，单消费者也无法避免重试导致的重复，方案 B 的前提本身就是错的。",
     "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-message-queue-kafka-q-6",
+      "mod-message-queue-kafka-q-11"
+    ]
   },
   {
     "id": "mod-message-queue-kafka-l-5",
     "courseId": "mod-message-queue-kafka-c-3",
     "order": 1,
-    "title": "消息队列、Kafka与异步系统 缓存优化与垃圾回收调优",
+    "title": "副本同步与可靠投递",
     "slug": "lesson-3-1",
-    "summary": "定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
-    "contentMarkdown": "# 消息队列、Kafka与异步系统 缓存优化与垃圾回收调优\n          \n## 1. 概述与背景\n在进行 `消息队列、Kafka与异步系统` 的开发实践中，`消息队列、Kafka与异步系统 缓存优化与垃圾回收调优` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 消息队列、Kafka与异步系统 生产实践示例\nconsole.log(\"Initializing 消息队列、Kafka与异步系统 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Kafka、可靠性、ISR、生产者。",
+    "contentMarkdown": "## 例题1 · ISR\n\nKafka 生产者设置 acks=all（且 min.insync.replicas=2、副本数 3）时，一条消息在什么情况下才被确认写入成功？\n\n- A. 所有处于 ISR 集合中的副本都完成写入\n- B. 仅 Leader 副本写入本地日志即可\n- C. 消息进入生产者本地缓冲区即可\n- D. 消费者拉取到该消息之后\n\n**参考答案**　A\n\nacks=all 表示 Leader 必须等待 ISR（同步副本集合）中所有副本都写入成功才返回确认，配合 min.insync.replicas 可以保证至少 2 个副本持久化，提供最强的可靠性。acks=1 才是仅 Leader 写入即确认；acks=0 是发出即认为成功；消费者是否消费与生产确认无关。\n\n## 例题2 · 生产者\n\n下列哪些措施有助于防止 Kafka 生产端丢消息？（多选）\n\n- A. 设置 acks=all 并配置合理的 min.insync.replicas\n- B. 开启生产者重试（retries）并设置 enable.idempotence=true\n- C. 使用带回调的发送方式，对发送失败进行记录与补偿\n- D. 设置 acks=0 以获得最快的发送速度\n\n**参考答案**　A、B、C\n\nacks=all 加 min.insync.replicas 保证多副本落盘；重试配合幂等生产者可在网络抖动时自动补发且不产生重复；回调可感知失败并补偿。acks=0 发出即认为成功，Broker 未收到也不会感知，是最容易丢消息的配置。",
+    "knowledgePoints": [
+      "mq-kp-0002",
+      "mq-kp-0010",
+      "mq-kp-0007"
+    ],
+    "estimatedMinutes": 14,
+    "practiceQuestionIds": [
+      "mod-message-queue-kafka-q-3",
+      "mod-message-queue-kafka-q-15"
+    ]
   },
   {
     "id": "mod-message-queue-kafka-l-6",
     "courseId": "mod-message-queue-kafka-c-3",
     "order": 2,
-    "title": "消息队列、Kafka与异步系统 可观测性日志与分布式链路监控",
+    "title": "处理积压与失败消息",
     "slug": "lesson-3-2",
-    "summary": "配置全局日志收集管道，分析高负载服务下的运行指标波动。",
-    "contentMarkdown": "# 消息队列、Kafka与异步系统 可观测性日志与分布式链路监控\n          \n## 1. 概述与背景\n在进行 `消息队列、Kafka与异步系统` 的开发实践中，`消息队列、Kafka与异步系统 可观测性日志与分布式链路监控` 扮演着非常关键的底层支柱角色。本章节将重点解构其核心运行逻辑。\n\n> [!NOTE]\n> 实践本章前，请确保您的本地运行时版本满足模块要求的最新 LTS 标准。\n\n## 2. 核心原理与拓扑图\n其运作逻辑可以用以下三个层级来描述：\n1. **输入解析层**：捕获客户端请求参数，进行类型预校验。\n2. **处理调度层**：基于核心哈希分配算法定位工作节点，防范并发冲突。\n3. **输出回调层**：完成结果状态原子提交，清空缓存生命周期。\n\n## 3. 代码演练与实战演示\n以下是用于处理该模块逻辑的核心配置或执行程序：\n\n```javascript\n// 消息队列、Kafka与异步系统 生产实践示例\nconsole.log(\"Initializing 消息队列、Kafka与异步系统 engine...\");\nconst stats = runDiagnosis();\nconsole.log(`Diagnosis completed: ${JSON.stringify(stats)}\\n`);\n```\n\n## 4. 最佳实践避坑指南\n- 务必避免在高并发主循环中进行同步 IO 操作，容易导致 CPU 级死锁。\n- 始终为临时运行缓存设置合理的最大生命周期过期限制（TTL），防止内存泄露。\n",
-    "knowledgePoints": [],
-    "estimatedMinutes": 20
+    "summary": "研习主题包括Consumer Lag、监控、死信队列、异常处理。",
+    "contentMarkdown": "## 例题1 · 监控\n\n监控发现某消费组的 Consumer Lag（消费位移落后量）持续增长，最不可能的原因是？\n\n- A. 生产者发送消息的压缩算法从 gzip 换成了 lz4\n- B. 下游依赖的数据库变慢导致单条消息处理耗时上升\n- C. 上游流量激增，生产速率超过消费速率\n- D. 某消费者实例频繁 Full GC 导致处理停顿\n\n**参考答案**　A\n\nLag 增长的本质是生产速率持续大于消费速率：下游变慢、流量激增、消费者 GC 停顿都会直接造成这一失衡。而压缩算法从 gzip 换成 lz4 通常降低 CPU 开销、加快解压速度，一般不会导致 Lag 持续增长，是最不可能的原因。\n\n## 例题2 · 异常处理\n\n某消费者反复消费一条格式错误的消息，每次处理抛异常导致不断重试、阻塞后续消息。工程上处理这种「毒丸消息」的常见方案是？\n\n- A. 重试若干次后将消息投递到死信队列（DLQ），人工或异步排查\n- B. 无限重试直到消息处理成功\n- C. 直接删除整个 Topic 的历史数据\n- D. 把消费组的所有消费者全部停机\n\n**参考答案**　A\n\n毒丸消息无法通过重试解决，正确做法是设置有限重试次数，超限后转入死信队列并告警，既不阻塞正常消息流，又保留问题现场供排查。无限重试会永久阻塞分区；删 Topic 和停机代价过大且不解决根因。",
+    "knowledgePoints": [
+      "mq-kp-0013"
+    ],
+    "estimatedMinutes": 12,
+    "practiceQuestionIds": [
+      "mod-message-queue-kafka-q-12",
+      "mod-message-queue-kafka-q-9"
+    ]
   }
 ]

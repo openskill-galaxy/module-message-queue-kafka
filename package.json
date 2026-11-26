@@ -2,7 +2,7 @@
   "name": "openskill-module-message-queue-kafka",
   "version": "1.0.0",
   "private": true,
-  "description": "OpenSkill Galaxy reusable static learning module template.",
+  "description": "面向后端和分布式架构学习者",
   "type": "module",
   "scripts": {
     "dev": "vite",

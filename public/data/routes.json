@@ -7,43 +7,43 @@
     "steps": [
       {
         "order": 1,
-        "title": "消息队列、Kafka与异步系统 环境依赖搭建与运行机制",
-        "description": "学习课时: 了解平台运行依赖、环境参数配置以及本地运行引导流程。",
+        "title": "异步解耦与削峰",
+        "description": "研习主题包括消息队列、削峰填谷、架构设计、异步系统。",
         "courseId": "mod-message-queue-kafka-c-1",
         "lessonId": "mod-message-queue-kafka-l-1"
       },
       {
         "order": 2,
-        "title": "消息队列、Kafka与异步系统 配置文件覆盖与属性解析",
-        "description": "学习课时: 学习多环境配置管理，利用环境变量覆盖规则进行定制开发。",
+        "title": "分区选择与消息顺序",
+        "description": "研习主题包括Kafka、分区、消息顺序、分区路由。",
         "courseId": "mod-message-queue-kafka-c-1",
         "lessonId": "mod-message-queue-kafka-l-2"
       },
       {
         "order": 3,
-        "title": "消息队列、Kafka与异步系统 API 接口规范与数据通信",
-        "description": "学习课时: 掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
+        "title": "消费组与再均衡",
+        "description": "研习主题包括消费组、分区分配、Rebalance。",
         "courseId": "mod-message-queue-kafka-c-2",
         "lessonId": "mod-message-queue-kafka-l-3"
       },
       {
         "order": 4,
-        "title": "消息队列、Kafka与异步系统 核心控制器与数据校验机制",
-        "description": "学习课时: 掌握核心控制器的异常处理、拦截器配置与入参格式合法性检查。",
+        "title": "位移提交与重复消费",
+        "description": "研习主题包括位移提交、消费语义、幂等、重复消费。",
         "courseId": "mod-message-queue-kafka-c-2",
         "lessonId": "mod-message-queue-kafka-l-4"
       },
       {
         "order": 5,
-        "title": "消息队列、Kafka与异步系统 缓存优化与垃圾回收调优",
-        "description": "学习课时: 定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
+        "title": "副本同步与可靠投递",
+        "description": "研习主题包括Kafka、可靠性、ISR、生产者。",
         "courseId": "mod-message-queue-kafka-c-3",
         "lessonId": "mod-message-queue-kafka-l-5"
       },
       {
         "order": 6,
-        "title": "消息队列、Kafka与异步系统 可观测性日志与分布式链路监控",
-        "description": "学习课时: 配置全局日志收集管道，分析高负载服务下的运行指标波动。",
+        "title": "处理积压与失败消息",
+        "description": "研习主题包括Consumer Lag、监控、死信队列、异常处理。",
         "courseId": "mod-message-queue-kafka-c-3",
         "lessonId": "mod-message-queue-kafka-l-6"
       }
@@ -57,22 +57,22 @@
     "steps": [
       {
         "order": 1,
-        "title": "消息队列、Kafka与异步系统 环境依赖搭建与运行机制",
-        "description": "学习课时: 了解平台运行依赖、环境参数配置以及本地运行引导流程。",
+        "title": "异步解耦与削峰",
+        "description": "研习主题包括消息队列、削峰填谷、架构设计、异步系统。",
         "courseId": "mod-message-queue-kafka-c-1",
         "lessonId": "mod-message-queue-kafka-l-1"
       },
       {
         "order": 3,
-        "title": "消息队列、Kafka与异步系统 API 接口规范与数据通信",
-        "description": "学习课时: 掌握高性能交互接口设计，实现模块间高效、轻量的数据传输。",
+        "title": "消费组与再均衡",
+        "description": "研习主题包括消费组、分区分配、Rebalance。",
         "courseId": "mod-message-queue-kafka-c-2",
         "lessonId": "mod-message-queue-kafka-l-3"
       },
       {
         "order": 5,
-        "title": "消息队列、Kafka与异步系统 缓存优化与垃圾回收调优",
-        "description": "学习课时: 定位运行时的内存与缓存瓶颈，学习垃圾回收算法调优实践。",
+        "title": "副本同步与可靠投递",
+        "description": "研习主题包括Kafka、可靠性、ISR、生产者。",
         "courseId": "mod-message-queue-kafka-c-3",
         "lessonId": "mod-message-queue-kafka-l-5"
       }
